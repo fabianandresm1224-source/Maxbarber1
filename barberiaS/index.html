@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>My - Barbería</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background: url('https://static.vecteezy.com/system/resources/previews/043/182/095/non_2x/logo-barbershop-vintage-retro-logo-template-free-vector.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: rgba(255,255,255,0.9);
+      border-radius: 24px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+      padding: 48px 36px 40px 36px;
+      max-width: 450px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .logo {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      margin-bottom: 32px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      object-fit: cover;
+      border: 6px solid #ccc;
+      background: #fff;
+    }
+    h1 {
+      color: #663f25;
+      font-size: 2.2em;
+      text-align: center;
+      margin: 0 0 32px 0;
+      letter-spacing: 1px;
+    }
+    .boton {
+      background-color: #b4975a;
+      color: #fff;
+      border: none;
+      border-radius: 18px;
+      padding: 16px 0;
+      margin: 12px 0;
+      width: 90%;
+      font-size: 1.15em;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 7px rgba(0,0,0,0.12);
+      transition: background 0.2s;
+    }
+    .boton:hover {
+      background-color: #a17a1a;
+    }
+    label {
+      margin-top: 12px;
+      font-weight: 600;
+      color: #663f25;
+    }
+    input[type="number"] {
+      padding: 8px 12px;
+      border: 2px solid #b4975a;
+      border-radius: 14px;
+      font-size: 1.1em;
+      width: 60px;
+      outline: none;
+      transition: border-color 0.3s;
+      text-align: center;
+    }
+    input[type="number"]:focus {
+      border-color: #a17a1a;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 16px;
+      font-size: 1em;
+    }
+    th, td {
+      border: 1px solid #b4975a;
+      padding: 8px 12px;
+      text-align: center;
+    }
+    .view {
+      display: none;
+    }
+    .view.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #mensajePago {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #375E20;
+      text-align: center;
+    }
+    @media (max-width: 500px) {
+      .container {
+        padding: 18px 5vw 22px 5vw;
+      }
+      .logo {
+        width: 110px;
+        height: 110px;
+        margin-bottom: 20px;
+      }
+      h1 {
+        font-size: 1.3em;
+        margin-bottom: 20px;
+      }
+      table {
+        font-size: 0.9em;
+      }
+      input[type="number"] {
+        width: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Portada -->
+<div id="portada" class="container view active">
+  <img src="https://static.vecteezy.com/system/resources/previews/043/182/095/non_2x/logo-barbershop-vintage-retro-logo-template-free-vector.jpg"
+    alt="Logo Barbería" class="logo" />
+  <h1>Bienvenido a My Application <br> Barber Shop</h1>
+  <button class="boton" id="btnEmpleado">Soy Empleado</button>
+  <button class="boton" id="btnAdministrador">Soy Administrador</button>
+</div>
+
+<!-- Empleado -->
+<div id="empleado" class="container view">
+  <h1>Registrar Corte</h1>
+  <form id="formCorte">
+    <label for="nombreCliente">Nombre del Cliente:</label>
+    <input type="text" id="nombreCliente" name="nombreCliente" placeholder="Ingrese el nombre" required />
+    <label for="valorCorte">Valor del Corte:</label>
+    <input type="number" id="valorCorte" name="valorCorte" placeholder="Ingrese el valor" min="0" step="any" required />
+    <button type="submit" class="boton">Guardar Corte</button>
+  </form>
+  <div id="mensaje"></div>
+  <button class="boton" id="btnRegresarEmpleado">Regresar</button>
+</div>
+
+<!-- Administrador -->
+<div id="administrador" class="container view">
+  <h1>Inventario & Pago a Empleados</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Cantidad</th>
+      </tr>
+    </thead>
+    <tbody id="inventarioBody">
+      <tr><td>Cuchillas</td><td><input type="number" min="0" value="0" class="cantProd" data-producto="cuchillas"></td></tr>
+      <tr><td>Cera</td><td><input type="number" min="0" value="0" class="cantProd" data-producto="cera"></td></tr>
+      <tr><td>Gel</td><td><input type="number" min="0" value="0" class="cantProd" data-producto="gel"></td></tr>
+      <tr><td>Talco</td><td><input type="number" min="0" value="0" class="cantProd" data-producto="talco"></td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="margin-top:24px;">Pago a Empleados</h2>
+  <label for="numCortes">Cantidad de Cortes Realizados:</label>
+  <input type="number" id="numCortes" min="0" value="0">
+  <label for="valorCorteAdmin">Valor unitario por Corte:</label>
+  <input type="number" id="valorCorteAdmin" min="0" step="0.01" value="0">
+
+  <button class="boton" id="btnCalcularPago">Calcular Pago</button>
+  <div id="mensajePago"></div>
+
+  <button class="boton" id="btnRegresarAdmin" style="margin-top:20px;">Regresar</button>
+</div>
+
+<script>
+  const portada = document.getElementById('portada');
+  const empleado = document.getElementById('empleado');
+  const administrador = document.getElementById('administrador');
+
+  document.getElementById('btnEmpleado').addEventListener('click', () => {
+    portada.classList.remove('active');
+    empleado.classList.add('active');
+    document.getElementById('mensaje').textContent = '';
+    document.getElementById('formCorte').reset();
+  });
+
+  document.getElementById('btnAdministrador').addEventListener('click', () => {
+    portada.classList.remove('active');
+    administrador.classList.add('active');
+    document.getElementById('mensajePago').textContent = '';
+    resetInventario();
+    resetPagoInputs();
+  });
+
+  document.getElementById('btnRegresarEmpleado').addEventListener('click', () => {
+    empleado.classList.remove('active');
+    portada.classList.add('active');
+  });
+
+  document.getElementById('btnRegresarAdmin').addEventListener('click', () => {
+    administrador.classList.remove('active');
+    portada.classList.add('active');
+  });
+
+  // Formulario empleado
+  const formCorte = document.getElementById('formCorte');
+  formCorte.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const nombre = document.getElementById('nombreCliente').value.trim();
+    const valor = parseFloat(document.getElementById('valorCorte').value);
+
+    if (nombre === '' || isNaN(valor) || valor < 0) {
+      alert('Por favor, ingresa un nombre válido y un valor positivo.');
+      return;
+    }
+
+    document.getElementById('mensaje').textContent = `Corte para "${nombre}" guardado con valor $${valor.toFixed(2)}`;
+    this.reset();
+  });
+
+  // Inventario reset y manejo
+  function resetInventario() {
+    document.querySelectorAll('.cantProd').forEach(input => input.value = 0);
+  }
+
+  function resetPagoInputs() {
+    document.getElementById('numCortes').value = 0;
+    document.getElementById('valorCorteAdmin').value = 0;
+  }
+
+  // Cálculo pago empleado
+  document.getElementById('btnCalcularPago').addEventListener('click', () => {
+    const cortes = parseInt(document.getElementById('numCortes').value);
+    const valorCorte = parseFloat(document.getElementById('valorCorteAdmin').value);
+
+    if (isNaN(cortes) || cortes < 0 || isNaN(valorCorte) || valorCorte < 0) {
+      alert('Ingrese valores válidos para cortes y valor.');
+      return;
+    }
+
+    const total = cortes * valorCorte;
+    const emp = total * 0.6;
+    const admin = total * 0.4;
+
+    document.getElementById('mensajePago').innerHTML = `
+      Total recaudado: $${total.toFixed(2)} <br>
+      Pago para empleado (60%): $${emp.toFixed(2)} <br>
+      Pago para administrador (40%): $${admin.toFixed(2)}
+    `;
+  });
+</script>
+
+</body>
+</html>
